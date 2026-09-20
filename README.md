@@ -62,3 +62,7 @@ This project exists thanks to all the people who contribute.
 
 Formily is open source software licensed as
 [MIT](./LICENSE.md).
+
+## LuminaryWorks note
+
+See [LUMINARYWORKS.md](./LUMINARYWORKS.md). Your React 19 / antd 6 migration work was merged into [`@luminaryworks/formily-antd-v6`](https://www.npmjs.com/package/@luminaryworks/formily-antd-v6) and validated in **DataLuminary DataView**. Upstream: https://github.com/formilyjs/antd/pull/61

@@ -30,8 +30,6 @@ type FormDrawerRenderer =
 
 type DrawerTitle = string | number | React.ReactElement
 
-type DrawerCloseEvent = Parameters<NonNullable<DrawerProps['onClose']>>[0]
-
 const isDrawerTitle = (props: any): props is DrawerTitle => {
   return (
     isNum(props) || isStr(props) || isBool(props) || React.isValidElement(props)
@@ -54,8 +52,10 @@ export interface IFormDrawer {
   close(): void
 }
 
-export interface IDrawerProps extends Omit<DrawerProps, 'onClose'> {
-  onClose?: (e: DrawerCloseEvent) => void | boolean
+export interface IDrawerProps extends DrawerProps {
+  onClose?: (
+    e: Parameters<NonNullable<DrawerProps['onClose']>>[0]
+  ) => void | boolean
   loadingText?: React.ReactNode
 }
 interface IEnv {
@@ -107,7 +107,7 @@ export function FormDrawer(title: any, id: any, renderer?: any): IFormDrawer {
     afterOpenChange: (open: boolean) => {
       props?.afterOpenChange?.(open)
       if (open) return
-      void root.unmount()
+      root.unmount()
     },
   }
   const DrawerContent = observer(() => {
@@ -172,12 +172,12 @@ export function FormDrawer(title: any, id: any, renderer?: any): IFormDrawer {
 
 const DrawerExtra: ReactFC = (props) => {
   const ref = useRef<HTMLDivElement>(null)
-  const [extra, setExtra] = useState<HTMLDivElement | null>(null)
-  const extraRef = useRef<HTMLDivElement | null>(null)
+  const [extra, setExtra] = useState<HTMLDivElement | undefined>()
+  const extraRef = useRef<HTMLDivElement | undefined>(undefined)
   const prefixCls = usePrefixCls('drawer')
   useLayoutEffect(() => {
     const content = ref.current
-      ?.closest(`.${prefixCls}-content`)
+      ?.closest(`.${prefixCls}-section`)
       ?.querySelector(`.${prefixCls}-header`)
     if (content) {
       if (!extraRef.current) {
@@ -205,11 +205,11 @@ const DrawerExtra: ReactFC = (props) => {
 
 const DrawerFooter: ReactFC = (props) => {
   const ref = useRef<HTMLDivElement>(null)
-  const [footer, setFooter] = useState<HTMLDivElement | null>(null)
-  const footerRef = useRef<HTMLDivElement | null>(null)
+  const [footer, setFooter] = useState<HTMLDivElement | undefined>()
+  const footerRef = useRef<HTMLDivElement | undefined>(undefined)
   const prefixCls = usePrefixCls('drawer')
   useLayoutEffect(() => {
-    const content = ref.current?.closest(`.${prefixCls}-content`)
+    const content = ref.current?.closest(`.${prefixCls}-section`)
     if (content) {
       if (!footerRef.current) {
         footerRef.current = content.querySelector(
