@@ -51,7 +51,9 @@ export interface IFormDialog {
 
 export interface IModalProps extends ModalProps {
   onOk?: (event: React.MouseEvent<HTMLElement>) => void | boolean
-  onCancel?: (event: React.MouseEvent<HTMLElement>) => void | boolean
+  onCancel?: (
+    event: Parameters<NonNullable<ModalProps['onCancel']>>[0]
+  ) => void | boolean
   loadingText?: React.ReactNode
 }
 
